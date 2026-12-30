@@ -1,0 +1,111 @@
+<!--
+  QUÉ HACE: landing de GG Burger con título, carrusel de fotos y contacto.
+  Se abre con doble clic; no instala nada.
+
+  PARA EDITAR
+  - Contacto: cambia los "href" y textos del bloque <ul class="contacto">.
+  - Fotos: reemplaza <div class="foto">Foto 1</div> por
+    <img class="foto" src="img/foto1.jpg" alt="Smash doble">
+
+  GLOSARIO
+  <meta viewport>   adapta la página al celular
+  <style>           diseño (CSS)
+  var()             usa un color definido en :root
+  @media            reglas según el dispositivo (modo oscuro)
+  flex              alinea elementos en fila o columna
+  scroll-snap       hace que el carrusel se detenga foto por foto
+  object-fit        recorta la foto sin deformarla
+  <a href="tel:">   abre el marcador del teléfono
+  <a href="mailto:">abre el correo
+  wa.me/NUMERO      abre un chat de WhatsApp (sin + ni espacios)
+  <script>          JavaScript
+  querySelector     busca un elemento de la página
+  scrollBy          desplaza el carrusel
+  onclick           ejecuta algo al hacer clic
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GG Burger | Hamburguesas Smash</title>
+  <style>
+    :root { color-scheme: light; --fondo: #ffffff; --texto: #1c1c1c; --caja: #ececec; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --fondo: #161616; --texto: #f2f2f2; --caja: #2b2b2b; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      background: var(--fondo);
+      color: var(--texto);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    h1 { font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1.1; }
+    .sub { font-size: 1.2rem; margin-bottom: 2rem; }
+    .carrusel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      border-radius: 8px;
+    }
+    .foto {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      background: var(--caja);
+    }
+    .controles { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0 2rem; }
+    button {
+      font-size: 1.2rem;
+      padding: .4rem 1.2rem;
+      border: 0;
+      border-radius: 6px;
+      background: var(--caja);
+      color: var(--texto);
+      cursor: pointer;
+    }
+    .contacto { list-style: none; display: grid; gap: .6rem; }
+    a { color: inherit; }
+    footer { margin-top: 2rem; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>GG Burger</h1>
+  <p class="sub">Hamburguesas Smash 100% vacuno</p>
+
+  <div class="carrusel">
+    <div class="foto">Foto 1</div>
+    <div class="foto">Foto 2</div>
+    <div class="foto">Foto 3</div>
+  </div>
+  <div class="controles">
+    <button id="ant" aria-label="Foto anterior">‹</button>
+    <button id="sig" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <ul class="contacto">
+    <li>Teléfono: <a href="tel:+56991223253">+56 9 9122 3253</a></li>
+    <li>WhatsApp: <a href="https://wa.me/56991223253">Haz tu pedido</a></li>
+    <li>Instagram: <a href="https://instagram.com/gg.burger.rancagua/">@gg.burger.rancagua</a></li>
+    <li>Correo: <a href="ggburgue08@gmail.com">ggburgue08@gmail.com</a></li>
+  </ul>
+
+  <footer>GG Burger, Rancagua</footer>
+
+  <script>
+    const carrusel = document.querySelector('.carrusel');
+    const mover = dir => carrusel.scrollBy({ left: dir * carrusel.clientWidth, behavior: 'smooth' });
+    document.querySelector('#ant').onclick = () => mover(-1);
+    document.querySelector('#sig').onclick = () => mover(1);
+  </script>
+</body>
+</html>
